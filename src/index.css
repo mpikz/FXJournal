@@ -1,0 +1,180 @@
+@import "tailwindcss";
+
+/* Varian dark: mengikuti toggle aplikasi (data-theme), bukan preferensi OS. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+@theme {
+  --font-sans: "Urbanist", ui-sans-serif, system-ui, sans-serif;
+
+  --color-shell: #6F6BA8;
+  --color-shell-soft: #8B87BE;
+  --color-plum: #3D2B52;
+  --color-lime: #D4F96B;
+  --color-lime-deep: #B8E340;
+  --color-win: #D4F96B;
+  --color-loss: #FF8A80;
+  --color-be: #D9D8E3;
+  --color-cream: #F6F5FB;
+  --color-mist: #EDECF5;
+
+  --radius-card: 1.5rem;
+  --radius-xl2: 2rem;
+}
+
+/* token semantik per tema */
+:root,
+[data-theme="light"] {
+  --app-bg: #F6F5FB;
+  --app-surface: #FFFFFF;
+  --app-surface-2: #F1F0F9;
+  --app-border: #E4E2F0;
+  --app-text: #241936;
+  --app-text-2: #5C5372; /* >=4.5:1 di putih */
+  --app-text-3: #6E6489;
+  --app-shadow: 0 10px 30px -12px rgb(61 43 82 / 0.18);
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --app-bg: #171221;
+  --app-surface: #21182F;
+  --app-surface-2: #2A2040;
+  --app-border: #382B4F;
+  --app-text: #F3F0FA;
+  --app-text-2: #C3BBD8;
+  --app-text-3: #A79DC2;
+  --app-shadow: 0 10px 30px -12px rgb(0 0 0 / 0.5);
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+  }
+  body {
+    margin: 0;
+    background: var(--app-bg);
+    color: var(--app-text);
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection {
+    background: var(--color-lime);
+    color: var(--color-plum);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-shell);
+    outline-offset: 2px;
+  }
+  .dark-num {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@layer components {
+  .card {
+    background: var(--app-surface);
+    border: 1px solid var(--app-border);
+    border-radius: var(--radius-card);
+    box-shadow: var(--app-shadow);
+  }
+  .app-input {
+    @apply w-full rounded-xl border px-3.5 py-2.5 text-sm outline-none transition;
+    background: var(--app-surface);
+    border-color: var(--app-border);
+    color: var(--app-text);
+  }
+  .app-input::placeholder {
+    color: var(--app-text-3);
+  }
+  .app-input:focus {
+    border-color: var(--color-shell);
+    box-shadow: 0 0 0 3px rgb(111 107 168 / 0.18);
+  }
+  .app-label {
+    @apply mb-1.5 block text-xs font-semibold;
+    color: var(--app-text-2);
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold transition active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50;
+    background: var(--color-plum);
+    color: white;
+  }
+  .btn-primary:hover:not(:disabled) {
+    background: #4c3766;
+  }
+  [data-theme="dark"] .btn-primary {
+    background: var(--color-lime);
+    color: var(--color-plum);
+  }
+  [data-theme="dark"] .btn-primary:hover:not(:disabled) {
+    background: var(--color-lime-deep);
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border px-4 py-2.5 text-sm font-semibold transition active:scale-[0.98] disabled:opacity-50;
+    border-color: var(--app-border);
+    background: var(--app-surface);
+    color: var(--app-text);
+  }
+  .btn-ghost:hover:not(:disabled) {
+    background: var(--app-surface-2);
+  }
+  .btn-lime {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold text-plum transition active:scale-[0.98] disabled:opacity-50;
+    background: var(--color-lime);
+  }
+  .btn-lime:hover:not(:disabled) {
+    background: var(--color-lime-deep);
+  }
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-bold;
+  }
+  .muted {
+    color: var(--app-text-2);
+  }
+  .faint {
+    color: var(--app-text-3);
+  }
+}
+
+/* Scroll tetap jalan, tapi scrollbar disembunyikan (panjang dropdown). */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Input angka tanpa panah spinner bawaan browser (biar rapi seperti web profesional). */
+input[type="number"] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.reveal {
+  animation: fadeUp 0.35s ease both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
